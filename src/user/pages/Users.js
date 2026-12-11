@@ -7,7 +7,7 @@ import LoadingSpinner from "../../shared/components/UIElements/LoadingSpinner";
 import useHttpClient from "../../shared/hooks/http-hook";
 import { AuthContext } from "../../shared/context/auth-context";
 
-const USERS_PAGE_LIMIT = 24;
+const USERS_PAGE_LIMIT = 12;
 
 const Users = () => {
   const { isLoading, error, sendRequest, clearError } = useHttpClient();

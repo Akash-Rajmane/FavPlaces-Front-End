@@ -7,7 +7,7 @@ import ErrorModal from "../../shared/components/UIElements/ErrorModal";
 import LoadingSpinner from "../../shared/components/UIElements/LoadingSpinner";
 import useHttpClient from "../../shared/hooks/http-hook";
 
-const PLACES_PAGE_LIMIT = 24;
+const PLACES_PAGE_LIMIT = 12;
 
 const UserPlaces = () => {
   const [loadedPlaces, setLoadedPlaces] = useState();
