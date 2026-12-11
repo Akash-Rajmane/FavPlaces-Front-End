@@ -18,11 +18,21 @@
 
 .place-detail__hero {
   width: 100%;
+  min-height: 280px;
+  position: relative;
   background: var(--color-bg);
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 2rem 1rem;
+}
+
+.place-detail__image-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Outer ornate dark wood frame */
@@ -42,7 +52,15 @@
   position: relative;
   transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   transform-origin: top center;
-  animation: painting-drop 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.place-detail__painting-frame--pending {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.place-detail__painting-frame--loaded {
+  animation: painting-drop 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 }
 
 @keyframes painting-drop {
@@ -137,9 +155,11 @@
 .place-detail__whatsapp-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  padding: 0.65rem 1.4rem;
-  background: #25d366;
+  min-height: 44px;
+  padding: 0.7rem 1.4rem;
+  background: #0B6E5C;
   color: #ffffff;
   border: none;
   border-radius: var(--radius-pill);
@@ -147,14 +167,14 @@
   font-weight: 700;
   cursor: pointer;
   transition: all var(--transition-fast);
-  box-shadow: 0 2px 6px rgba(37, 211, 102, 0.25);
+  box-shadow: 0 2px 6px rgba(11, 110, 92, 0.25);
   font-family: inherit;
 }
 
 .place-detail__whatsapp-btn:hover {
-  background: #1eb855;
+  background: #085749;
   transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(37, 211, 102, 0.35);
+  box-shadow: 0 4px 10px rgba(11, 110, 92, 0.35);
 }
 
 .place-detail__map-container {

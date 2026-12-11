@@ -30,12 +30,32 @@ const highlightClassNames = {
   nonHighlighted: "place-search__highlight-muted",
 };
 
-function Hit({ hit }) {
+const optimizeHitImage = (url) => {
+  if (!url || typeof url !== "string") return url;
+  const marker = "/image/upload/";
+  if (!/^https?:\/\/res\.cloudinary\.com\//i.test(url) || !url.includes(marker)) {
+    return url;
+  }
+  const idx = url.indexOf(marker);
+  const suffix = url.slice(idx + marker.length);
+  if (!/^v\d+\//i.test(suffix) && suffix.includes("/")) return url;
+  return `${url.slice(0, idx + marker.length)}w_600,c_limit,f_auto,q_auto/${suffix}`;
+};
+
+function Hit({ hit, index }) {
+  const imageUrl = optimizeHitImage(hit.image);
+  const isAboveFold = index < 3;
   return (
     <Link to={`/place/${hit.objectID}`} className="place-search__hit-card">
-      {hit.image ? (
+      {imageUrl ? (
         <div className="place-search__hit-media">
-          <img src={hit.image} alt={hit.title || ""} />
+          <img
+            src={imageUrl}
+            alt={hit.title || "Place photo"}
+            loading={isAboveFold ? "eager" : "lazy"}
+            decoding="async"
+            {...(index === 0 ? { fetchpriority: "high" } : {})}
+          />
         </div>
       ) : (
         <div
@@ -88,8 +108,8 @@ function CustomHits(props) {
         className="place-search-masonry"
         columnClassName="place-search-masonry_column"
       >
-        {hits.map(hit => (
-          <Hit key={hit.objectID} hit={hit} />
+        {hits.map((hit, index) => (
+          <Hit key={hit.objectID} hit={hit} index={index} />
         ))}
       </Masonry>
     </div>

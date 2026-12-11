@@ -68,6 +68,7 @@ const Profile = () => {
 
   return (
     <div className="profile-dashboard">
+      <h1 className="sr-only">Profile</h1>
       <div className="profile-header-card">
         <div className="profile-cover"></div>
         <div className="profile-header-info">
@@ -85,11 +86,11 @@ const Profile = () => {
                     padding: "0.15rem 0.55rem",
                     fontSize: "0.75rem",
                     fontWeight: "800",
-                    background: "linear-gradient(135deg, #10b981 0%, #059669 100%)",
+                    background: "linear-gradient(135deg, #047857 0%, #065f46 100%)",
                     color: "#fff",
                     borderRadius: "9999px",
                     verticalAlign: "middle",
-                    boxShadow: "0 2px 4px rgba(16, 185, 129, 0.35)",
+                    boxShadow: "0 2px 4px rgba(6, 95, 70, 0.35)",
                   }}
                 >
                   💎 PRO
@@ -111,7 +112,7 @@ const Profile = () => {
                   display: "flex",
                   alignItems: "center",
                   gap: "0.5rem",
-                  color: "#059669",
+                  color: "#047857",
                   fontWeight: "600",
                   fontSize: "0.92rem",
                 }}

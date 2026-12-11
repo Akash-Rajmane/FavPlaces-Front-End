@@ -14,10 +14,13 @@ const useHttpClient = () => {
       activeHttpRequests.current.push(httpAbortCtrl);
 
       try {
-        const finalUrl =
-          method === "GET"
-            ? `${url}${url.includes("?") ? "&" : "?"}ts=${Date.now()}`
-            : url;
+        const bypassHttpCache =
+          method === "GET" &&
+          String(headers["Cache-Control"] || "").includes("no-cache");
+
+        const finalUrl = bypassHttpCache
+          ? `${url}${url.includes("?") ? "&" : "?"}ts=${Date.now()}`
+          : url;
 
         const isFormData = body instanceof FormData;
         const defaultHeaders = {};
@@ -33,7 +36,7 @@ const useHttpClient = () => {
             ...headers,
           },
           signal: httpAbortCtrl.signal,
-          cache: "no-store",
+          ...(bypassHttpCache ? { cache: "no-store" } : {}),
         });
 
         let responseData;

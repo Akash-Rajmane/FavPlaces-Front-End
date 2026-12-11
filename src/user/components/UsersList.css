@@ -24,8 +24,29 @@
   background-clip: padding-box;
 }
 
+.users-masonry-grid_column > article,
 .users-masonry-grid_column > li,
 .users-masonry-grid_column > div {
-  margin-bottom: 4rem; /* large space between paintings */
+  margin-bottom: 3rem; /* space between paintings */
   list-style: none;
+}
+
+@media (max-width: 767px) {
+  .users-gallery-wall {
+    padding: 1.5rem 1rem;
+  }
+
+  .users-masonry-grid {
+    margin-left: -1rem;
+  }
+
+  .users-masonry-grid_column {
+    padding-left: 1rem;
+  }
+
+  .users-masonry-grid_column > article,
+  .users-masonry-grid_column > li,
+  .users-masonry-grid_column > div {
+    margin-bottom: 2.25rem;
+  }
 }

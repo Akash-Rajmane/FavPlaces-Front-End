@@ -60,7 +60,7 @@
 
 .place-search__search-form:focus-within {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(210, 105, 30, 0.1);
+  box-shadow: 0 0 0 3px rgba(168, 74, 10, 0.18);
 }
 
 .place-search__search-input {
@@ -181,12 +181,15 @@
 
 .place-search__hit-media {
   width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
   background: var(--color-bg);
 }
 
 .place-search__hit-media img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   display: block;
 }
 
@@ -222,7 +225,7 @@
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--color-primary);
-  background: rgba(210, 105, 30, 0.1);
+  background: rgba(168, 74, 10, 0.1);
   border-radius: var(--radius-pill);
 }
 

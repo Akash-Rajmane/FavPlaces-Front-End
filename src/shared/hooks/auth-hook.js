@@ -2,14 +2,46 @@ import { useState, useCallback, useEffect } from "react";
 
 let logoutTimer;
 
+const readInitialAuthState = () => {
+  try {
+    const raw = localStorage.getItem("userData");
+    if (!raw) return null;
+    const storedData = JSON.parse(raw);
+    if (
+      storedData &&
+      storedData.token &&
+      storedData.expiration &&
+      new Date(storedData.expiration) > new Date()
+    ) {
+      return {
+        token: storedData.token,
+        userId: storedData.userId || null,
+        name: storedData.name || null,
+        email: storedData.email || null,
+        image: storedData.image || null,
+        isPremium: Boolean(storedData.isPremium),
+        tokenExpiration: new Date(storedData.expiration),
+      };
+    }
+  } catch (e) {
+    // ignore malformed localStorage
+  }
+  return null;
+};
+
 const useAuth = () => {
-  const [token, setToken] = useState(null);
-  const [userId, setUserId] = useState(null);
-  const [name, setName] = useState(null);
-  const [email, setEmail] = useState(null);
-  const [image, setImage] = useState(null);
-  const [isPremium, setIsPremium] = useState(false);
-  const [tokenExpiration, setTokenExpiration] = useState(null);
+  const [initialAuth] = useState(() => readInitialAuthState());
+  const [token, setToken] = useState(() => initialAuth?.token || null);
+  const [userId, setUserId] = useState(() => initialAuth?.userId || null);
+  const [name, setName] = useState(() => initialAuth?.name || null);
+  const [email, setEmail] = useState(() => initialAuth?.email || null);
+  const [image, setImage] = useState(() => initialAuth?.image || null);
+  const [isPremium, setIsPremium] = useState(
+    () => Boolean(initialAuth?.isPremium),
+  );
+  const [tokenExpiration, setTokenExpiration] = useState(
+    () => initialAuth?.tokenExpiration || null,
+  );
 
   const setPremium = useCallback((premiumStatus) => {
     setIsPremium(Boolean(premiumStatus));

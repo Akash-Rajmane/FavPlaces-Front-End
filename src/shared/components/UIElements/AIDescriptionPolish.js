@@ -71,6 +71,7 @@ const AIDescriptionPolish = ({
           onChange={(e) => setTone(e.target.value)}
           disabled={isPolishing}
           title="Select description style"
+          aria-label="Select description style"
         >
           <option value="aesthetic">Aesthetic & Poetic</option>
           <option value="practical">Practical & Informative</option>

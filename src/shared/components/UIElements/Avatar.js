@@ -8,6 +8,9 @@ const Avatar = (props) => {
       <img
         src={props.image}
         alt={props.alt}
+        loading="lazy"
+        decoding="async"
+        referrerPolicy="no-referrer"
         style={{ width: props.width, height: props.width }}
       />
     </div>

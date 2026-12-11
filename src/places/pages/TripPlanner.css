@@ -15,9 +15,9 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.35rem 0.9rem;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0.15) 100%);
-  color: #6366f1;
-  border: 1px solid rgba(99, 102, 241, 0.3);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(139, 92, 246, 0.12) 100%);
+  color: #4338ca;
+  border: 1px solid rgba(67, 56, 202, 0.3);
   border-radius: 9999px;
   font-size: 0.85rem;
   font-weight: 700;
@@ -72,6 +72,7 @@
 
 .planner-field input,
 .planner-field select {
+  min-height: 44px;
   padding: 0.75rem 1rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
@@ -79,7 +80,6 @@
   color: var(--color-text-main);
   font-size: 0.95rem;
   font-family: inherit;
-  outline: none;
   transition: border-color var(--transition-fast);
 }
 
@@ -96,6 +96,7 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  min-height: 44px;
   user-select: none;
   cursor: pointer;
   margin-top: 0.25rem;
@@ -886,11 +887,11 @@
 }
 
 .trip-planner__pro-active-badge {
-  background: #10b981;
+  background: #047857;
   color: #ffffff;
-  padding: 0.2rem 0.6rem;
+  padding: 0.25rem 0.65rem;
   border-radius: 9999px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;

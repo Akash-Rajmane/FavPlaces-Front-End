@@ -66,6 +66,9 @@ const Input = (props) => {
     });
   };
 
+  const hasError = !inputState.isValid && inputState.isTouched;
+  const errorId = `${props.id}-error`;
+
   const element =
     props.element === "input" ? (
       <input
@@ -75,6 +78,8 @@ const Input = (props) => {
         onChange={changeHandler}
         onBlur={touchHandler}
         value={inputState.value}
+        aria-invalid={hasError}
+        aria-describedby={hasError && props.errorText ? errorId : undefined}
       />
     ) : (
       <textarea
@@ -83,18 +88,22 @@ const Input = (props) => {
         onChange={changeHandler}
         onBlur={touchHandler}
         value={inputState.value}
+        aria-invalid={hasError}
+        aria-describedby={hasError && props.errorText ? errorId : undefined}
       />
     );
 
   return (
     <div
-      className={`form-control ${
-        !inputState.isValid && inputState.isTouched && "form-control--invalid"
-      }`}
+      className={`form-control ${hasError ? "form-control--invalid" : ""}`}
     >
       <label htmlFor={props.id}>{props.label}</label>
       {element}
-      {!inputState.isValid && inputState.isTouched && <p>{props.errorText}</p>}
+      {hasError && props.errorText && (
+        <p id={errorId} role="alert">
+          {props.errorText}
+        </p>
+      )}
     </div>
   );
 };

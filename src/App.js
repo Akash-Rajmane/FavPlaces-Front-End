@@ -11,8 +11,8 @@ import useAuth from "./shared/hooks/auth-hook";
 import { AuthContext } from "./shared/context/auth-context";
 import LoadingSpinner from "./shared/components/UIElements/LoadingSpinner";
 import Places from "./places/pages/PlaceSearch";
-import PlaceDetail from "./places/pages/PlaceDetail";
 
+const PlaceDetail = React.lazy(() => import("./places/pages/PlaceDetail"));
 const Profile = React.lazy(() => import("./user/pages/Profile"));
 const Notifications = React.lazy(() => import("./user/pages/Notifications"));
 const Users = React.lazy(() => import("./user/pages/Users"));
@@ -74,8 +74,11 @@ function App() {
       }}
     >
       <Router>
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <MainNavigation />
-        <main>
+        <main id="main-content" tabIndex={-1}>
           <Suspense
             fallback={
               <div className="center">

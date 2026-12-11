@@ -30,13 +30,20 @@ const UsersList = (props) => {
         className="users-masonry-grid"
         columnClassName="users-masonry-grid_column"
       >
-        {props.items.map((user) => (
+        {props.items.map((user, index) => (
           <UserItem
             key={user._id || user.id}
             id={user._id || user.id}
             image={user.image}
             name={user.name}
-            placeCount={Array.isArray(user.places) ? user.places.length : 0}
+            index={index}
+            placeCount={
+              typeof user.placesCount === "number"
+                ? user.placesCount
+                : Array.isArray(user.places)
+                  ? user.places.length
+                  : 0
+            }
             followStatus={user.followStatus}
           />
         ))}

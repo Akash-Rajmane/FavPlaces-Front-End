@@ -67,7 +67,15 @@ const Connections = () => {
                 </div>
                 <div className="connection-item__info">
                   <h2>{user.name}</h2>
-                  <h3>{user.places?.length || 0} Places</h3>
+                  <h3>
+                    {(() => {
+                      const count =
+                        typeof user.placesCount === "number"
+                          ? user.placesCount
+                          : user.places?.length || 0;
+                      return `${count} ${count === 1 ? "Place" : "Places"}`;
+                    })()}
+                  </h3>
                 </div>
               </Link>
               {isSuggestion && (
